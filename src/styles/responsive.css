@@ -1,0 +1,158 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   RESPONSIVE — tablet and phone compositions. The 3D bouquet is re-anchored
+   to match in src/lib/threeConfig.ts (LAYOUT).
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* custom cursor only where there is a real mouse */
+@media (hover: hover) and (pointer: fine) {
+  .cursor-ring {
+    display: grid;
+  }
+}
+
+/* Short desktop windows */
+@media (max-height: 640px) and (min-width: 1080px) {
+  :root {
+    --size-headline: clamp(2.2rem, 9vh, 4.6rem);
+    --copy-top: 21%;
+  }
+}
+
+/* Tablet ─────────────────────────────────────────────────────────────── */
+@media (max-width: 1079px) {
+  :root {
+    --gutter: 5vw;
+    --size-headline: clamp(2.4rem, 6.6vw, 4.6rem);
+    --copy-top: 19%;
+    --copy-width: 52vw;
+    --details-left: auto;
+    --details-width: 24vw;
+    --details-top: auto;
+    --size-ghost: 26vw;
+  }
+
+  .letter__details {
+    right: 5vw;
+    bottom: 17%;
+    gap: 1rem;
+  }
+
+  .letter__details .detail:nth-child(2) {
+    display: none;
+  }
+
+  .site-nav__list {
+    gap: 1.4rem;
+  }
+}
+
+/* Phone (and any narrow portrait window) ─────────────────────────────── */
+@media (max-width: 719px), (max-aspect-ratio: 85/100) {
+  :root {
+    --gutter: 1.35rem;
+    --header-side: 1.35rem;
+    --header-top: 1.1rem;
+    --footer-bottom: 1.1rem;
+    --size-headline: clamp(2.2rem, 11.2vw, 4rem);
+    --size-closing: clamp(2.1rem, 10.4vw, 3.6rem);
+    --size-body: 0.92rem;
+    --size-ghost: 40vw;
+    --copy-width: auto;
+    --segment-width: 1.05rem;
+    --segment-width-active: 2.1rem;
+    --segment-gap: 0.45rem;
+    --ghost-opacity: 0.05;
+  }
+
+  .site-nav {
+    display: none;
+  }
+
+  .site-header__toggle {
+    display: block;
+  }
+
+  /* headline up top, bouquet in the middle, description + CTA at the bottom */
+  .letter__main {
+    inset: 0;
+    width: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 5.2rem var(--gutter) 5.6rem;
+  }
+
+  .letter__description {
+    margin-top: auto;
+    max-width: 17em;
+  }
+
+  .letter__cta {
+    margin-top: 0.7rem;
+    align-self: flex-start;
+  }
+
+  .paper-letter { height: min(84dvh, 43rem); width: 100%; }
+  .paper-letter__sheet { inset-inline: 1.5%; padding: 1.25rem; }
+  .paper-letter__envelope { inset-inline: 0; }
+  .paper-letter__body { padding-inline: .25rem; }
+  .paper-letter__footer span { font-size: .82rem; }
+
+  .letter__details {
+    display: none;
+  }
+
+  .stage__ghost {
+    left: 4%;
+    top: 52%;
+  }
+
+  .stamp {
+    display: none;
+  }
+
+  .progress__count {
+    left: var(--header-side);
+  }
+
+  .progress__controls {
+    left: auto;
+    right: var(--header-side);
+    transform: none;
+    gap: 0.55rem;
+  }
+
+  .progress__arrow {
+    display: none;
+  }
+
+  .closing {
+    padding-top: 5.4rem;
+  }
+
+  .closing__description {
+    max-width: 19em;
+    padding-inline: var(--gutter);
+  }
+
+  .intro__lockup {
+    top: 72%;
+  }
+
+  .intro__tagline {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .intro__skip {
+    left: 0;
+    right: 0;
+    text-align: center;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+  :root {
+    --size-headline: 2.05rem;
+  }
+}

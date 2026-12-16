@@ -1,0 +1,158 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   GLOBALS — design tokens + reset.
+   Every editable visual property of the interface lives in :root below.
+   (Per-scene colours come from src/data/siteContent.ts.)
+   ───────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Fonts */
+  --font-display: "Fraunces Variable", "Fraunces", "Iowan Old Style", "Times New Roman", serif;
+  --font-body: "Hanken Grotesk Variable", "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Type scale */
+  --size-headline: clamp(2.6rem, 5.55vw, 6.4rem);
+  --size-closing: clamp(2.4rem, 5.2vw, 6rem);
+  --size-wordmark: clamp(1.6rem, 2.2vw, 2.3rem);
+  --size-intro-wordmark: clamp(2.4rem, 3.6vw, 3.6rem);
+  --size-body: clamp(0.84rem, 1.02vw, 1.02rem);
+  --size-detail: clamp(0.88rem, 1.12vw, 1.12rem);
+  --size-eyebrow: clamp(0.58rem, 0.72vw, 0.7rem);
+  --size-nav: clamp(0.78rem, 0.98vw, 0.95rem);
+  --size-counter: clamp(1.5rem, 2.2vw, 2.2rem);
+  --size-ghost: clamp(8rem, 21vw, 26rem);
+
+  --tracking-eyebrow: 0.3em;
+  --tracking-headline: -0.005em;
+  --leading-headline: 0.98;
+  --weight-headline: 300;
+  /* Fraunces optical size: lower = wider, sturdier letters (9–144) */
+  --headline-optical-size: 40;
+
+  /* Layout */
+  --gutter: clamp(1.25rem, 6.2vw, 7.5rem);
+  --header-top: clamp(1rem, 2.1vw, 2.4rem);
+  --header-side: clamp(1.25rem, 3.4vw, 4rem);
+  --copy-top: 24.5%;
+  --copy-width: 46vw;
+  --details-left: 78%;
+  --details-top: 35.5%;
+  --details-width: 17vw;
+  --footer-bottom: clamp(1.1rem, 2.6vw, 2.8rem);
+
+  /* Interface colours (overwritten per scene from siteContent) */
+  --ui-color: #2a2320;
+  --ui-accent: #a98b5d;
+  --page-background: #f4f0e8;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --transition-duration: 1.5s;
+  --intro-duration: 3.4s;
+  --color-shift: 0.9s;
+  --ghost-opacity: 0.075;
+
+  /* Progress indicator */
+  --segment-width: 2.1rem;
+  --segment-width-active: 4rem;
+  --segment-gap: 0.75rem;
+  --stamp-size: clamp(4.6rem, 8.4vw, 7.2rem);
+}
+
+/* Admin copy editor */
+.admin-page {
+  min-height: 100vh;
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 5rem;
+  background: #f6f1e8;
+  color: #2a2320;
+}
+
+.admin-topline { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em; }
+.admin-topline a { text-decoration: underline; }
+.admin-page h1 { margin: 3rem 0 .5rem; font-family: var(--font-display); font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 350; }
+.admin-page > p { max-width: 46rem; margin-bottom: 2rem; opacity: .7; }
+.admin-card { margin: 1rem 0; padding: 1.5rem; border: 1px solid #cbbca8; border-radius: 12px; background: #fffdf9; }
+.admin-card h2 { margin: 0 0 1.25rem; font-family: var(--font-display); font-size: 1.75rem; font-weight: 400; }
+.admin-field { display: block; margin: .85rem 0; }
+.admin-field > span { display: block; margin-bottom: .4rem; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.admin-field input, .admin-field textarea { width: 100%; padding: .75rem; border: 1px solid #cbbca8; border-radius: 7px; background: #fff; color: inherit; font: inherit; }
+.admin-field textarea { resize: vertical; }
+.admin-detail { margin-top: 1.25rem; padding-top: .8rem; border-top: 1px solid #e4d9ca; }
+.admin-save { position: sticky; bottom: 1rem; padding: 1rem 1.5rem; border-radius: 999px; background: #2a2320; color: #fff; font-family: var(--font-mono); letter-spacing: .06em; }
+.admin-status { min-height: 1.5rem; margin: 1rem 0; }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--page-background);
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: 1.5;
+  color: var(--ui-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--ui-accent);
+  color: var(--page-background);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

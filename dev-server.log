@@ -1,0 +1,22 @@
+npm notice run floral-letters@1.0.0 dev
+npm notice run next dev
+   ▲ Next.js 15.5.29
+   - Local:        http://localhost:3000
+   - Network:      http://10.10.12.14:3000
+
+ ✓ Starting...
+ ✓ Ready in 4.2s
+ ○ Compiling / ...
+ ✓ Compiled / in 22.1s (2832 modules)
+ GET / 200 in 4246ms
+ ○ Compiling /_not-found ...
+ ✓ Compiled /_not-found in 1199ms (2674 modules)
+ GET / 404 in 1601ms
+ ○ Compiling /icon.svg ...
+ ✓ Compiled /icon.svg in 572ms (1416 modules)
+ GET /icon.svg?c4f248e05910bdfd 200 in 795ms
+ GET / 200 in 560ms
+ ✓ Compiled in 1623ms (1285 modules)
+ ○ Compiling / ...
+ ✓ Compiled / in 531ms (1398 modules)
+ GET / 200 in 1262ms

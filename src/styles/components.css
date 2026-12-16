@@ -1,0 +1,551 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   COMPONENTS — intro, header, progress, stamp, cursor, closing section.
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* Shared thin arrow ──────────────────────────────────────────────────── */
+.arrow {
+  position: relative;
+  display: inline-block;
+  width: 3rem;
+  height: 1px;
+  background: currentColor;
+  flex: none;
+}
+
+.arrow::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.arrow--left {
+  transform: scaleX(-1);
+}
+
+/* Intro ──────────────────────────────────────────────────────────────── */
+.intro {
+  position: absolute;
+  inset: 0;
+  color: var(--ui-color);
+  transition: opacity 0.6s var(--ease-in-out), visibility 0s linear 0.6s;
+}
+
+.intro[data-done="true"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro__reticle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: -0.575rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.75;
+  animation: intro-fade var(--intro-duration) both;
+}
+
+.intro__reticle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.intro__lockup {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 76%;
+  text-align: center;
+  animation: intro-fade var(--intro-duration) both;
+}
+
+.intro__wordmark {
+  font-size: var(--size-intro-wordmark);
+}
+
+.intro__tagline {
+  display: inline-flex;
+  gap: 1.4em;
+  margin-top: 0.9rem;
+  opacity: 0.6;
+}
+
+.intro__skip {
+  position: absolute;
+  right: var(--header-side);
+  bottom: var(--footer-bottom);
+  opacity: 0.55;
+  padding: 0.5rem 0;
+  transition: opacity 0.3s;
+}
+
+.intro__skip:hover {
+  opacity: 1;
+}
+
+/* Header ─────────────────────────────────────────────────────────────── */
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--header-top) var(--header-side);
+  transition: opacity 0.9s var(--ease-out) 0.3s, transform 0.9s var(--ease-out) 0.3s;
+}
+
+.site-header[data-visible="false"] {
+  opacity: 0;
+  transform: translateY(-0.8rem);
+  pointer-events: none;
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.3vw, 2.6rem);
+}
+
+.site-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--size-nav);
+  font-weight: 450;
+  padding: 0.4rem 0;
+}
+
+.site-nav__link > span:first-child::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.15rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.site-nav__link:hover > span:first-child::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.site-nav__link > span:first-child {
+  position: relative;
+}
+
+.site-nav__count {
+  display: inline-grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+}
+
+.site-header__toggle {
+  display: none;
+  padding: 0.6rem 0;
+}
+
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: var(--header-side);
+  right: var(--header-side);
+  padding: 1.6rem 1.5rem;
+  background: color-mix(in srgb, var(--ui-color) 96%, transparent);
+  color: var(--page-background);
+}
+
+.mobile-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 300;
+}
+
+/* Progress / footer ──────────────────────────────────────────────────── */
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--footer-bottom);
+  height: 2.6rem;
+  transition: opacity 0.9s var(--ease-out) 0.5s;
+}
+
+.progress[data-visible="false"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.progress__count {
+  position: absolute;
+  left: var(--header-side);
+  bottom: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  transition: opacity 0.6s var(--ease-out);
+}
+
+.progress[data-final="true"] .progress__count {
+  opacity: 0;
+}
+
+.progress__prefix,
+.progress__total {
+  opacity: 0.6;
+}
+
+.progress__current {
+  display: block;
+  height: 1em;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: var(--size-counter);
+  font-weight: 300;
+  line-height: 1;
+}
+
+.progress__roller {
+  display: block;
+  transform: translateY(calc(var(--roll) * -1em));
+  transition: transform 0.9s var(--ease-in-out);
+}
+
+.progress__roller span {
+  display: block;
+  height: 1em;
+}
+
+.progress__controls {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  transform: translateX(-50%);
+}
+
+.progress__segments {
+  display: flex;
+  align-items: center;
+  gap: var(--segment-gap);
+}
+
+.progress__segment {
+  position: relative;
+  display: block;
+  width: var(--segment-width);
+  height: 2.2rem;
+  transition: width 0.8s var(--ease-in-out), opacity 0.4s;
+  opacity: 0.38;
+}
+
+.progress__segment::before,
+.progress__fill {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: currentColor;
+}
+
+.progress__fill {
+  height: 2px;
+  margin-top: -0.5px;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.progress__segment:hover {
+  opacity: 0.8;
+}
+
+.progress__segment[data-state="active"] {
+  width: var(--segment-width-active);
+  opacity: 1;
+}
+
+.progress__segment[data-state="active"]::before {
+  opacity: 0.35;
+}
+
+.progress__segment[data-state="active"] .progress__fill {
+  transform: scaleX(var(--scene-progress));
+}
+
+.progress__segment--final {
+  width: 0.6rem;
+}
+
+.progress__segment--final::before {
+  left: 50%;
+  right: auto;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+}
+
+.progress__segment--final .progress__fill {
+  display: none;
+}
+
+.progress__segment--final[data-state="active"] {
+  width: 0.6rem;
+}
+
+.progress__segment--final[data-state="active"]::before {
+  opacity: 1;
+}
+
+.progress__arrow {
+  display: grid;
+  place-items: center;
+  height: 2.2rem;
+  padding: 0 0.3rem;
+  opacity: 0.7;
+  transition: opacity 0.3s, transform 0.4s var(--ease-out);
+}
+
+.progress__arrow .arrow {
+  width: 1.3rem;
+}
+
+.progress__arrow:hover:not(:disabled) {
+  opacity: 1;
+}
+
+.progress__arrow--next:hover:not(:disabled) {
+  transform: translateX(3px);
+}
+
+.progress__arrow--prev:hover:not(:disabled) {
+  transform: translateX(-3px);
+}
+
+.progress__arrow:disabled {
+  opacity: 0.22;
+  cursor: default;
+}
+
+.progress__play {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.progress__play:hover {
+  transform: scale(1.1);
+}
+
+/* pause bars ⇄ play triangle, drawn with borders */
+.progress__play-icon {
+  width: 7px;
+  height: 8px;
+  border-left: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+}
+
+.progress__play[data-playing="false"] .progress__play-icon {
+  width: 0;
+  height: 0;
+  margin-left: 2px;
+  border-top: 4.5px solid transparent;
+  border-bottom: 4.5px solid transparent;
+  border-left: 7px solid currentColor;
+  border-right: 0;
+}
+
+/* Stamp ──────────────────────────────────────────────────────────────── */
+.stamp {
+  position: absolute;
+  right: var(--header-side);
+  bottom: var(--footer-bottom);
+  width: var(--stamp-size);
+  height: var(--stamp-size);
+  transform: rotate(calc(-9deg + var(--turn) * 17deg));
+  transition: transform 1.4s var(--ease-in-out), opacity 0.9s var(--ease-out) 0.6s;
+  pointer-events: none;
+}
+
+.stamp[data-visible="false"] {
+  opacity: 0;
+}
+
+.stamp__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.stamp__text {
+  font-family: var(--font-mono);
+  font-size: 7.4px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  fill: currentColor;
+}
+
+/* Cursor ring (fine pointers only — see responsive.css) ───────────────── */
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: -0.75rem;
+  display: none;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    width 0.5s var(--ease-out),
+    height 0.5s var(--ease-out),
+    margin 0.5s var(--ease-out),
+    opacity 0.4s;
+}
+
+.cursor-ring[data-ready="true"] {
+  opacity: 0.8;
+}
+
+.cursor-ring[data-hint="true"] {
+  width: 5.6rem;
+  height: 5.6rem;
+  margin: -2.8rem;
+}
+
+.cursor-ring__label {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.cursor-ring[data-hint="true"] .cursor-ring__label {
+  opacity: 1;
+}
+
+/* Closing section ────────────────────────────────────────────────────── */
+.closing {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: clamp(4.5rem, 10.5vh, 7.5rem);
+  text-align: center;
+  color: var(--slide-text);
+}
+
+.closing[data-active="false"] {
+  pointer-events: none;
+}
+
+.closing__headlines {
+  position: relative;
+  width: 100%;
+  height: calc(var(--size-closing) * 2.2);
+}
+
+.closing__headline {
+  position: absolute;
+  inset: 0;
+  font-size: var(--size-closing);
+}
+
+.closing__headline .line-mask {
+  padding-inline: 0.1em;
+}
+
+.closing__headline .line {
+  visibility: hidden;
+}
+
+.closing__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: clamp(0.8rem, 2vh, 1.6rem);
+  opacity: 0;
+}
+
+.closing__description {
+  max-width: 24em;
+  opacity: 0.72;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.05rem 1.9rem;
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+  border-radius: 999px;
+  transition: background-color 0.5s var(--ease-out), color 0.5s var(--ease-out), border-color 0.5s;
+}
+
+.button .eyebrow {
+  font-weight: 500;
+}
+
+.button .arrow {
+  width: 1.2rem;
+  transition: width 0.5s var(--ease-out);
+}
+
+.button__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #b3121f;
+}
+
+.button:hover {
+  background: var(--slide-text);
+  border-color: var(--slide-text);
+  color: var(--page-background);
+}
+
+.button:hover .arrow {
+  width: 2rem;
+}

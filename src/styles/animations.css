@@ -1,0 +1,61 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   ANIMATIONS — CSS keyframes. Scene choreography itself is GSAP
+   (src/lib/animations.ts and the components); this file holds the ambient
+   loops and the intro wordmark timing.
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* wordmark + reticle: in, hold while the rose forms, out before the zoom */
+@keyframes intro-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+  14% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  66% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes rays-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes stamp-breathe {
+  50% {
+    scale: 1.03;
+  }
+}
+
+.stamp__svg {
+  animation: stamp-breathe 6s var(--ease-in-out) infinite;
+}
+
+/* Reduced motion: keep every state change, drop the travel. */
+@media (prefers-reduced-motion: reduce) {
+  .stage__bg[data-effect="rays"]::after,
+  .stamp__svg {
+    animation: none;
+  }
+
+  .stage__ghost span,
+  .progress__roller,
+  .progress__segment,
+  .stamp,
+  .site-header {
+    transition-duration: 0.01s;
+  }
+
+  .intro__lockup,
+  .intro__reticle {
+    animation-duration: 1.2s;
+  }
+}

@@ -1,0 +1,67 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   TYPOGRAPHY — the editorial voice: light wide serif capitals, an italic
+   accent, monospaced small caps for labels.
+   ───────────────────────────────────────────────────────────────────────── */
+
+.display {
+  font-family: var(--font-display);
+  font-weight: var(--weight-headline);
+  font-size: var(--size-headline);
+  line-height: var(--leading-headline);
+  letter-spacing: var(--tracking-headline);
+  text-transform: uppercase;
+  font-variation-settings: "opsz" var(--headline-optical-size), "SOFT" 0, "WONK" 0;
+  color: var(--slide-text, var(--ui-color));
+}
+
+.display-accent {
+  display: block;
+  font-style: italic;
+  font-weight: 300;
+  text-transform: none;
+  letter-spacing: -0.005em;
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  color: var(--slide-accent, var(--ui-accent));
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--size-wordmark);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variation-settings: "opsz" 72, "SOFT" 100, "WONK" 1;
+}
+
+.wordmark::after {
+  content: ".";
+  color: var(--ui-accent);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--size-eyebrow);
+  font-weight: 400;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* Masked line reveal: the inner .line slides up from behind the mask. */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0.08em 0.1em 0;
+  margin: -0.06em 0 -0.1em 0;
+}
+
+.line-mask--accent {
+  padding-bottom: 0.26em;
+  margin-bottom: -0.26em;
+}
+
+.line {
+  display: block;
+  will-change: transform;
+}

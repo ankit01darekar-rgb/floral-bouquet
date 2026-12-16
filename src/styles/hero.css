@@ -1,0 +1,274 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   HERO — the full-screen stage and its layers.
+
+   Layer order (back → front):
+   backgrounds · ghost word · HTML copy · WebGL canvas · intro · interface
+   The canvas sits ABOVE the copy on purpose: the bouquet and petals pass in
+   front of the headline, exactly like the reference. It ignores pointer
+   events, so all text stays selectable and every link clickable.
+   ───────────────────────────────────────────────────────────────────────── */
+
+.stage {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  overflow: hidden;
+  color: var(--ui-color);
+  transition: color var(--color-shift) var(--ease-in-out);
+  --scene-progress: 0;
+}
+
+/* Backgrounds — one layer per scene, cross-faded so colours morph smoothly */
+.stage__backgrounds,
+.stage__bg {
+  position: absolute;
+  inset: 0;
+}
+
+.stage__bg {
+  opacity: 0;
+  background: radial-gradient(ellipse 62% 78% at 56% 46%, var(--glow) 0%, var(--bg) 78%);
+  transition: opacity var(--transition-duration) var(--ease-in-out);
+}
+
+.stage__bg[data-active="true"] {
+  opacity: 1;
+}
+
+.stage__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+/* soft uneven light, like a painted studio wall */
+.stage__bg[data-effect="mist"]::after {
+  opacity: 0.55;
+  background:
+    radial-gradient(ellipse 28% 22% at 18% 72%, color-mix(in srgb, var(--glow) 80%, transparent), transparent 70%),
+    radial-gradient(ellipse 22% 26% at 84% 24%, color-mix(in srgb, var(--glow) 70%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 18% at 70% 88%, color-mix(in srgb, var(--bg) 60%, #000 6%), transparent 75%);
+}
+
+/* radial light rays (scene 04) */
+.stage__bg[data-effect="rays"]::after {
+  opacity: 0.5;
+  inset: -40%;
+  background: repeating-conic-gradient(
+    from 0deg at 54% 50%,
+    color-mix(in srgb, var(--glow) 55%, transparent) 0deg 2.2deg,
+    transparent 2.2deg 9deg
+  );
+  -webkit-mask-image: radial-gradient(circle at 54% 50%, #000 0%, transparent 62%);
+  mask-image: radial-gradient(circle at 54% 50%, #000 0%, transparent 62%);
+  animation: rays-turn 90s linear infinite;
+}
+
+/* Ghost word behind the bouquet */
+.stage__ghost {
+  position: absolute;
+  left: 9%;
+  top: 56%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.stage__ghost span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: var(--size-ghost);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  opacity: 0;
+  transform: translate3d(6vw, -50%, 0);
+  transition:
+    opacity calc(var(--transition-duration) * 0.6) var(--ease-in-out),
+    transform calc(var(--transition-duration) * 1.6) var(--ease-out);
+}
+
+.stage__ghost span[data-active="true"] {
+  opacity: var(--ghost-opacity);
+  transform: translate3d(0, -50%, 0);
+  transition-delay: calc(var(--transition-duration) * 0.35);
+}
+
+/* HTML copy + canvas */
+.stage__content,
+.stage__canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.stage__canvas {
+  pointer-events: none;
+}
+
+.stage__canvas canvas {
+  display: block;
+}
+
+/* ── One scene's copy ─────────────────────────────────────────────────── */
+
+.letter {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  color: var(--slide-text);
+}
+
+.letter[data-active="false"] {
+  pointer-events: none;
+}
+
+.letter__main {
+  position: absolute;
+  left: var(--gutter);
+  top: var(--copy-top);
+  width: var(--copy-width);
+}
+
+.letter__label {
+  margin-bottom: clamp(0.5rem, 1.1vw, 1.1rem);
+  opacity: 0.86;
+}
+
+.letter__label .line {
+  display: flex;
+  align-items: center;
+  gap: 1.1em;
+}
+
+.letter__number {
+  font-weight: 500;
+}
+
+.letter__rule {
+  width: clamp(1.6rem, 3.4vw, 3.6rem);
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.letter__title {
+  font-size: var(--size-headline);
+}
+
+.letter__description {
+  max-width: 21em;
+  margin-top: clamp(1rem, 2.2vw, 2.2rem);
+  opacity: 0.82;
+}
+
+.letter__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-top: clamp(1.4rem, 3.4vw, 3.4rem);
+  padding: 0.5rem 0;
+}
+
+.letter__cta-label {
+  font-weight: 500;
+}
+
+.letter__price {
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.5vw, 1.5rem);
+  line-height: 1;
+  color: var(--slide-accent);
+}
+
+.letter__cta .arrow {
+  transition: width 0.5s var(--ease-out);
+}
+
+.letter__cta:hover .arrow {
+  width: 4.2rem;
+}
+
+/* Letter reveal — a quiet cream stationery layer over the living bouquet. */
+.letter-reveal {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 3rem);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .42s var(--ease-out), visibility 0s linear .42s;
+}
+
+.letter-reveal[data-open="true"] { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.letter-reveal__backdrop { position: absolute; inset: 0; background: radial-gradient(circle at center, rgb(31 65 57 / .28), rgb(8 23 20 / .76)); backdrop-filter: blur(7px); }
+.paper-letter { position: relative; width: min(100%, 45rem); height: min(84dvh, 48rem); perspective: 1400px; filter: drop-shadow(0 1.8rem 3.6rem rgb(4 16 13 / .42)); transform: translateY(2.5rem) scale(.94); transition: transform .7s var(--ease-out); }
+.letter-reveal[data-open="true"] .paper-letter { transform: translateY(0) scale(1); }
+.paper-letter__envelope { position: absolute; z-index: 1; inset: 23% 1% 3%; border-radius: .3rem; overflow: visible; background: linear-gradient(135deg, #cf9f90, #e1c0af 58%, #c58d82); box-shadow: inset 0 0 0 1px rgb(104 57 48 / .18); }
+.paper-letter__liner { position: absolute; inset: .65rem; background: linear-gradient(145deg, #f4ded1, #e5bca9); clip-path: polygon(0 0, 100% 0, 50% 55%); opacity: .75; }
+.paper-letter__front { position: absolute; z-index: 3; inset: 0; border-radius: .3rem; background: linear-gradient(145deg, transparent 49.7%, rgb(157 91 80 / .34) 50% 50.5%, transparent 50.8%), linear-gradient(215deg, transparent 49.7%, rgb(157 91 80 / .3) 50% 50.5%, transparent 50.8%), linear-gradient(35deg, #c28a7d, #e1b6a3 72%); clip-path: polygon(0 0, 50% 51%, 100% 0, 100% 100%, 0 100%); }
+.paper-letter__flap { position: absolute; z-index: 5; inset: 0; transform-origin: top center; transform-style: preserve-3d; background: linear-gradient(145deg, #e7bdad, #c99285); clip-path: polygon(0 0, 100% 0, 50% 57%); box-shadow: inset 0 1px rgb(255 245 238 / .45); }
+.paper-letter__seal { position: absolute; z-index: 7; top: 42%; left: 50%; display: grid; width: 3.3rem; height: 3.3rem; place-items: center; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #c96a70, #8e3041 68%); color: #f8d8ce; box-shadow: inset 0 0 0 2px #c36c72, inset 0 0 0 5px rgb(89 25 35 / .18), 0 .28rem .45rem rgb(61 19 24 / .3); transform: translate(-50%, -50%); font: 1rem var(--font-display); }
+.paper-letter__sheet { position: absolute; z-index: 2; inset: 3% 5% 14%; display: flex; flex-direction: column; overflow: hidden; padding: clamp(1.35rem, 4vw, 3.2rem); border-radius: .12rem; background: repeating-linear-gradient(0deg, rgb(74 59 42 / .025) 0 1px, transparent 1px 5px), #f6f2eb; color: #29352f; box-shadow: inset 0 0 0 1px rgb(96 73 50 / .14), .15rem .3rem .6rem rgb(61 43 30 / .16); transform: translateY(29%) scale(.94); transform-origin: bottom center; }
+.letter-reveal[data-open="true"] .paper-letter__flap { animation: envelope-flap 1.05s .22s cubic-bezier(.22, 1, .36, 1) both; }
+.letter-reveal[data-open="true"] .paper-letter__seal { animation: wax-release .5s .08s var(--ease-out) both; }
+.letter-reveal[data-open="true"] .paper-letter__sheet { animation: letter-emerge 1.25s .36s cubic-bezier(.22, 1, .36, 1) both; }
+.paper-letter__header, .paper-letter__footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font: .62rem var(--font-mono); letter-spacing: .16em; text-transform: uppercase; }
+.paper-letter__header { padding-bottom: 1rem; border-bottom: 1px solid #bcae9d; color: #805660; }
+.paper-letter__header button { width: 2rem; height: 2rem; border: 1px solid #bcae9d; border-radius: 50%; font: 1.45rem/.8 var(--font-body); }
+.paper-letter__body { flex: 1; min-height: 0; overflow: auto; padding: clamp(1.4rem, 4vh, 3.4rem) 3% 1.5rem; scrollbar-color: #b98a82 transparent; }
+.paper-letter__body p { max-width: 34em; margin: 0 auto; white-space: pre-line; font: 300 clamp(1.12rem, 2vw, 1.45rem)/1.75 var(--font-display); }
+.paper-letter__footer { padding-top: 1rem; border-top: 1px solid #bcae9d; color: #805660; }
+.paper-letter__footer span { max-width: 60%; font-family: var(--font-display); font-size: .9rem; font-style: italic; letter-spacing: 0; text-transform: none; }
+.paper-letter__footer button { padding: .5rem 0; border-bottom: 1px solid currentColor; }
+
+@keyframes wax-release { to { transform: translate(-50%, -87%) scale(.76) rotate(16deg); opacity: 0; } }
+@keyframes envelope-flap { 0%, 22% { transform: rotateX(0); } 100% { transform: rotateX(-172deg); } }
+@keyframes letter-emerge { 0%, 22% { transform: translateY(29%) scale(.94); } 68% { transform: translateY(-8%) scale(1); } 100% { transform: translateY(0) scale(1); } }
+
+/* Right-hand editorial column */
+.letter__details {
+  position: absolute;
+  left: var(--details-left);
+  top: var(--details-top);
+  width: var(--details-width);
+  display: grid;
+  gap: clamp(1rem, 2.1vw, 2.2rem);
+}
+
+.detail__heading {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  margin-bottom: 0.55rem;
+  opacity: 0.72;
+}
+
+.detail__heading::before {
+  content: "";
+  width: 1.1rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.detail__text {
+  font-family: var(--font-display);
+  font-size: var(--size-detail);
+  font-weight: 400;
+  line-height: 1.28;
+  font-variation-settings: "opsz" 24;
+}
+
+.detail__text--italic {
+  font-style: italic;
+  font-variation-settings: "opsz" 24, "SOFT" 100;
+}

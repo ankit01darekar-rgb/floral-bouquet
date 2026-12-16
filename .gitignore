@@ -1,0 +1,6 @@
+node_modules
+data/active-content.json
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
