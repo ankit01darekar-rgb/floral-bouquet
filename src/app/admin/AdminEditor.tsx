@@ -18,7 +18,25 @@ export default function AdminEditor({ defaults, active, assets }: Props) {
   const slide = content.slides[selected];
   const edit = (patch: Partial<EditableContent["slides"][number]>) => setContent(c => ({ ...c, slides: c.slides.map((s, i) => i === selected ? { ...s, ...patch } : s) }));
   const detail = (index: number, key: "heading" | "text", value: string) => edit({ details: slide.details.map((d, i) => i === index ? { ...d, [key]: value } : d) });
-  async function save(event: React.FormEvent) { event.preventDefault(); setStatus("Publishing…"); const res = await fetch("/api/content", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content, endsAt: new Date(endsAt).toISOString() }) }); setStatus(res.ok ? "Published — this copy is now live." : "Could not publish. Set a future end time."); }
+  async function save(event: React.FormEvent) {
+    event.preventDefault();
+    setStatus("Publishing…");
+    try {
+      const res = await fetch("/api/content", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content, endsAt: new Date(endsAt).toISOString() }),
+      });
+      if (res.ok) {
+        setStatus("Published — this copy is now live.");
+        return;
+      }
+      const result = await res.json();
+      setStatus(result.error ?? `Could not publish (HTTP ${res.status}).`);
+    } catch {
+      setStatus("Could not reach the server. Check your connection and try again.");
+    }
+  }
   const previewContent = { ...siteContent, brand: { ...siteContent.brand, ...content.brand }, slides: siteContent.slides.map((base, index) => ({ ...base, ...content.slides[index], full_letter_message: content.slides[index].full_letter_message.trim() || base.full_letter_message, details: base.details.map((detail, detailIndex) => ({ ...detail, ...content.slides[index].details[detailIndex] })) })), final: { ...siteContent.final, ...content.final } };
   return <><div className={panel.preview}><HeroExperience assets={assets} content={previewContent} previewIndex={selected} /><div className={panel.label}>LIVE WEBSITE PREVIEW <span>SCENE 0{selected + 1}</span></div></div><main className={`${styles.page} ${panel.editor}`}>
     <header className={styles.header}><a href="/">← View website</a><b>FLORAL LETTERS</b><span>/ ADMIN</span></header>

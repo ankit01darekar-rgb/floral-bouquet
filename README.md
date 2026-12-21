@@ -25,6 +25,23 @@ No component contains copy.
 Interface sizes, fonts, spacing and easing are CSS variables at the top of
 `src/styles/globals.css`.
 
+## Publish content from the admin panel
+
+Open `/admin` on the deployed site. Production publishing uses Vercel Blob so
+changes persist across serverless deployments:
+
+1. In the Vercel project, open **Storage → Create Storage → Blob** and create a
+   **Private** store.
+2. Connect the store to this project and its **Production** environment.
+   Vercel provides the Blob credentials to the app automatically.
+3. Add an `ADMIN_PASSWORD` environment variable in the Vercel project settings
+   and redeploy. Visit `/admin` and sign in with username `admin` and that
+   password when prompted.
+
+Blob is available on Vercel's Hobby plan within its included usage limits.
+Locally, the admin panel continues to save to `data/active-content.json`; no
+Blob configuration is needed for local development.
+
 ## Bouquet images
 
 See **`ASSETS.md`**. Until real bouquet photos are added, each scene shows a

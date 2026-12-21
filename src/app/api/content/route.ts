@@ -37,6 +37,14 @@ export async function POST(request: Request) {
   if (!isEditableContent(body.content) || Number.isNaN(endTime) || endTime <= Date.now()) {
     return NextResponse.json({ error: "Please enter valid content and a future end time." }, { status: 400 });
   }
-  await saveActiveContent({ content: body.content, endsAt: new Date(endTime).toISOString() });
-  return NextResponse.json({ ok: true });
+  try {
+    await saveActiveContent({ content: body.content, endsAt: new Date(endTime).toISOString() });
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    console.error("Failed to publish active content.", error);
+    return NextResponse.json(
+      { error: "Publishing failed. Check the Vercel Blob connection and deployment logs." },
+      { status: 500 },
+    );
+  }
 }
